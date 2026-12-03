@@ -70,7 +70,7 @@ The Starter Assets template provides the camera rig, character controller and in
    - Hidden body faces under the suit and shoes deleted to stop skin poking through
    - Stray vertices that were weighted to a control bone were re-weighted, removing a stretched "spike" of skin
    - Feet re-parented under the shins (thigh → shin → foot) so Unity's Humanoid avatar builds correctly; foot motion re-baked so the animations are unchanged
-   - Three animations created: **Walking** (in-place, looping, 22 frames), **Aiming** (44 frames) and **Jumping** (46 frames, with anticipation, take-off, tuck and landing)
+   - Three animations created: **Walking** (in-place, looping, 22 frames), **Aiming** (44 frames) and **Jumping** (46 frames,  take-off, tuck and landing)
 3. **FBX export:** Apply Transform **off**, Apply Scalings **FBX Units Scale**, no leaf bones, all actions baked.
 4. **Unity:**
    - Imported as a **Humanoid** rig; all required avatar bones mapped

@@ -43,12 +43,30 @@ The Starter Assets template provides the camera rig, character controller and in
 | Export as FBX | Exported from MakeHuman in FBX format with a game-engine skeleton |
 | Import into Blender and prepare for rigging | Imported into Blender, armature and meshes organised, and the model prepared for rigging and weight painting |
 
+<img width="746" height="398" alt="Al_standing_with_bones_Blender" src="https://github.com/user-attachments/assets/8e6c6731-1897-4e3f-923d-8558019b92bb" />
+
+*Al Pacino rigged in Blender, showing the armature.*
+
+
 ### Deliverable 2: Unity import and animation
 | Requirement | Implementation |
 |---|---|
 | Import the avatar into Unity with textures and materials | FBX imported with extracted textures; materials set up for URP |
 | Animate with Unity's Starter Assets | Character set up as a **Humanoid** rig so the Starter Assets Third Person animations (idle, walk, run, jump) retarget onto it |
 | Create multiple animations in Blender | Three custom animations: **Walking**, **Aiming** and **Jumping** |
+
+
+<img width="634" height="467" alt="Al_Standing" src="https://github.com/user-attachments/assets/11dc6b89-919e-4f0f-ac1d-d38d860dbae3" />
+
+*Imported into Unity with textures and materials.*
+
+
+
+https://github.com/user-attachments/assets/0c61b56b-dd98-4fc3-9d16-f4cbf54fe855
+
+
+*My Walking, Aiming and Jumping animations in Blender.*
+
 
 ### Deliverable 3: Animation State Machines, Blend Trees, Meta Channels and Ragdoll
 | Requirement | Implementation |
@@ -57,6 +75,11 @@ The Starter Assets template provides the camera rig, character controller and in
 | Blend Tree | Idle → Walk → Run, blended on the `Speed` parameter, using the custom walk cycle |
 | Meta Channels | Animation Events on all three custom clips (footsteps, landing, gun ready) |
 | Animated → Ragdoll | Ragdoll triggered by key press or a long fall, with momentum, camera follow and a hurt sound |
+
+
+https://github.com/user-attachments/assets/2032d220-4c12-4cc8-9fb0-458f865d7320
+
+*Walking, running, jumping, aiming while moving, and the ragdoll in Unity.*
 
 ---
 
@@ -70,7 +93,7 @@ The Starter Assets template provides the camera rig, character controller and in
    - Hidden body faces under the suit and shoes deleted to stop skin poking through
    - Stray vertices that were weighted to a control bone were re-weighted, removing a stretched "spike" of skin
    - Feet re-parented under the shins (thigh → shin → foot) so Unity's Humanoid avatar builds correctly; foot motion re-baked so the animations are unchanged
-   - Three animations created: **Walking** (in-place, looping, 22 frames), **Aiming** (44 frames) and **Jumping** (46 frames,  take-off, tuck and landing)
+   - Three animations created: **Walking** (in-place, looping, 22 frames), **Aiming** (44 frames) and **Jumping** (46 frames: take-off, tuck and landing)
 3. **FBX export:** Apply Transform **off**, Apply Scalings **FBX Units Scale**, no leaf bones, all actions baked.
 4. **Unity:**
    - Imported as a **Humanoid** rig; all required avatar bones mapped
@@ -96,12 +119,27 @@ The Starter Assets template provides the camera rig, character controller and in
      InAir ──► JumpLand ──► Idle Walk Run Blend   (falling off ledges)
 ```
 
+
+<img width="365" height="166" alt="Base Layer" src="https://github.com/user-attachments/assets/7486f8f7-f1ca-402f-8dc6-336354beca2d" />
+
+*Base Layer state machine in the Animator.*
+
+
+https://github.com/user-attachments/assets/ea20fe25-09fb-4990-9b80-15870ce21206
+
+*The Animator switching states live as he moves, aims and jumps.*
+
+
 ### Blend Tree: Idle Walk Run Blend
 | Motion | Threshold (Speed) |
 |---|---|
 | Idle | 0 |
 | **Walking** (custom clip) | 2 |
 | Run | 6 |
+
+<img width="812" height="146" alt="Blend Tree Unity" src="https://github.com/user-attachments/assets/6227f476-c187-40c2-96ca-7af65a74b4fd" />
+
+*Blend tree with my Walking clip between Idle and Run.*
 
 ### Aim Layer (upper body only)
 - **Avatar Mask `UpperBody`**: head, torso and arms on; legs and root off
@@ -110,6 +148,11 @@ The Starter Assets template provides the camera rig, character controller and in
 - **Parameter:** `Aiming` (Bool), true while the aim button is held
 
 Because the mask only covers the upper body, the character can **aim while walking, running or jumping**: the Base Layer drives the legs and the Aim layer drives the arms.
+
+<img width="373" height="164" alt="Aim Layer" src="https://github.com/user-attachments/assets/418f35cd-f304-42d2-9674-051d7e55f0e7" />
+
+*Aim layer: Empty ⇄ Aiming, driven by the Aiming bool.*
+
 
 ---
 
@@ -199,7 +242,7 @@ Assets/
 **Clone and open**
 ```bash
 git lfs install
-git clone https://github.com/SBDowling/GameDev4-AlPacino.git
+git clone https://github.com/SBDowling/VR-Gaming-Tech-4---Al-Pacino---Samuel-Bradley-Dowling.git
 ```
 Open the folder in **Unity Hub** and load **Assets/Scenes/Playground**. The first open takes a few minutes while Unity rebuilds the Library folder.
 

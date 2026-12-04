@@ -55,6 +55,11 @@ The Starter Assets template provides the camera rig, character controller and in
 | Animate with Unity's Starter Assets | Character set up as a **Humanoid** rig so the Starter Assets Third Person animations (idle, walk, run, jump) retarget onto it |
 | Create multiple animations in Blender | Three custom animations: **Walking**, **Aiming** and **Jumping** |
 
+Joints animated in each clip:
+
+- **Walking:** thighs, shins, feet, upper arms, forearms and spine
+- **Aiming:** upper arms, forearms, hands and spine
+- **Jumping:** root, thighs, shins, feet, spine and arms
 
 <img width="634" height="467" alt="Al_Standing" src="https://github.com/user-attachments/assets/11dc6b89-919e-4f0f-ac1d-d38d860dbae3" />
 
@@ -146,6 +151,8 @@ https://github.com/user-attachments/assets/ea20fe25-09fb-4990-9b80-15870ce21206
 - **Blending:** Override, **Weight:** 1
 - **States:** `Empty` (default) ⇄ `Aiming`
 - **Parameter:** `Aiming` (Bool), true while the aim button is held
+
+In total the controller has **6 states**: Idle Walk Run Blend, JumpStart, InAir and JumpLand on the Base Layer, and Empty and Aiming on the Aim layer.
 
 Because the mask only covers the upper body, the character can **aim while walking, running or jumping**: the Base Layer drives the legs and the Aim layer drives the arms.
 
